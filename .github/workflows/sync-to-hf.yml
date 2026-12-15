@@ -1,5 +1,4 @@
-
-name: Sync GenetiGram to Hugging Face
+name: Build and Publish GenetiGram
 
 on:
   push:
@@ -11,19 +10,65 @@ permissions:
   contents: read
 
 jobs:
-  sync:
-    name: Publish to Hugging Face Space
+  build-and-deploy:
+    name: Build and Publish to Hugging Face
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout GitHub repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
-      - name: Sync repository to Hugging Face
-        uses: huggingface/hub-sync@v0.3.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          github_repo_id: ${{ github.repository }}
-          huggingface_repo_id: TheWheke/genetigram
-          hf_token: ${{ secrets.HF_TOKEN }}
-          repo_type: space
-          space_sdk: static
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build GenetiGram
+        run: npm run build
+
+      - name: Verify build output
+        run: test -f dist/index.html
+
+      - name: Publish built application to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          git clone --depth 1 \
+            https://huggingface.co/spaces/TheWheke/genetigram \
+            hf-space
+
+          cp README.md hf-space/README.md
+
+          rsync -a --delete \
+            --exclude='/README.md' \
+            --exclude='/.gitattributes' \
+            dist/ hf-space/
+
+          cd hf-space
+
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No deployment changes."
+            exit 0
+          fi
+
+          git commit -m "Deploy GenetiGram from GitHub ${GITHUB_SHA}"
+
+          AUTH="$(printf 'user:%s' "$HF_TOKEN" | base64 -w0)"
+
+          git -c "http.extraheader=AUTHORIZATION: Basic ${AUTH}" \
+            push origin HEAD:main

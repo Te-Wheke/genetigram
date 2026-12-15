@@ -55,6 +55,11 @@ jobs:
 
           cd hf-space
 
+          git remote set-url origin https://huggingface.co/spaces/TheWheke/genetigram
+
+echo "Deployment destination:"
+git remote -v
+
           git config user.name "github-actions[bot]"
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"

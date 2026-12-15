@@ -57,8 +57,8 @@ jobs:
 
           git remote set-url origin https://huggingface.co/spaces/TheWheke/genetigram
 
-echo "Deployment destination:"
-git remote -v
+          echo "Deployment destination:"
+          git remote -v
 
           git config user.name "github-actions[bot]"
           git config user.email \

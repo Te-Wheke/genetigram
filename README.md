@@ -6,7 +6,7 @@ colorTo: purple
 sdk: static
 app_file: index.html
 pinned: false
-thumbnail: "https://huggingface.co/spaces/TheWheke/genetigram/blob/main/og.jpg"
+thumbnail: "https://huggingface.co/spaces/TheWheke/genetigram/resolve/main/og.jpg"
 ---
 
 

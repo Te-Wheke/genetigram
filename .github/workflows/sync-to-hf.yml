@@ -1,3 +1,4 @@
+
 name: Build and Publish GenetiGram
 
 on:
@@ -42,38 +43,76 @@ jobs:
         run: |
           set -euo pipefail
 
-          git clone --depth 1 \
-            https://huggingface.co/spaces/TheWheke/genetigram \
-            hf-space
+          # Prevent GitHub checkout environment variables
+          # from affecting the separate Hugging Face repository.
+          unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR
 
-          cp README.md hf-space/README.md
+          HF_URL="https://huggingface.co/spaces/TheWheke/genetigram"
+          HF_DIR="${RUNNER_TEMP}/genetigram-hf-space"
+
+          rm -rf "$HF_DIR"
+
+          echo "Cloning Hugging Face repository..."
+          git clone --depth 1 "$HF_URL" "$HF_DIR"
+
+          # Verify the clone is a separate Git repository.
+          HF_TOPLEVEL="$(git -C "$HF_DIR" rev-parse --show-toplevel)"
+
+          if [ "$HF_TOPLEVEL" != "$HF_DIR" ]; then
+            echo "ERROR: Hugging Face repository root is incorrect."
+            exit 1
+          fi
+
+          HF_OBJECT_FORMAT="$(git -C "$HF_DIR" rev-parse --show-object-format)"
+          SOURCE_OBJECT_FORMAT="$(git rev-parse --show-object-format)"
+          HF_REMOTE="$(git -C "$HF_DIR" remote get-url origin)"
+
+          echo "GitHub source object format: $SOURCE_OBJECT_FORMAT"
+          echo "Hugging Face object format: $HF_OBJECT_FORMAT"
+          echo "Hugging Face repository: $HF_REMOTE"
+
+          if [ "$HF_REMOTE" != "$HF_URL" ]; then
+            echo "ERROR: Incorrect Hugging Face remote."
+            exit 1
+          fi
+
+          # Copy the repository README and built application.
+          cp README.md "$HF_DIR/README.md"
 
           rsync -a --delete \
             --exclude='/README.md' \
             --exclude='/.gitattributes' \
-            dist/ hf-space/
+            dist/ "$HF_DIR/"
 
-          cd hf-space
-
-          git remote set-url origin https://huggingface.co/spaces/TheWheke/genetigram
-
-          echo "Deployment destination:"
-          git remote -v
-
-          git config user.name "github-actions[bot]"
-          git config user.email \
+          # All Git operations explicitly target the HF repository.
+          git -C "$HF_DIR" config user.name "github-actions[bot]"
+          git -C "$HF_DIR" config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -A
+          git -C "$HF_DIR" add -A
 
-          if git diff --cached --quiet; then
+          if git -C "$HF_DIR" diff --cached --quiet; then
             echo "No deployment changes."
             exit 0
           fi
 
-          git commit -m "Deploy GenetiGram from GitHub ${GITHUB_SHA}"
+          echo "Creating Hugging Face deployment commit..."
+
+          git -C "$HF_DIR" commit \
+            -m "Deploy GenetiGram from GitHub ${GITHUB_SHA}"
+
+          echo "Verifying deployment repository..."
+
+          git -C "$HF_DIR" rev-parse --show-toplevel
+          git -C "$HF_DIR" rev-parse --show-object-format
+          git -C "$HF_DIR" remote -v
 
           AUTH="$(printf 'user:%s' "$HF_TOKEN" | base64 -w0)"
 
-          git -c "http.extraheader=AUTHORIZATION: Basic ${AUTH}" \
+          echo "Publishing to Hugging Face..."
+
+          git -C "$HF_DIR" \
+            -c "http.extraheader=AUTHORIZATION: Basic ${AUTH}" \
             push origin HEAD:main
+
+          echo "GenetiGram successfully published to Hugging Face."

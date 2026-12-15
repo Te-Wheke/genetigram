@@ -1,25 +1,180 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000206" />
-    <meta
-      name="description"
-      content="GenetiGram is an offline-first interactive learning environment for DNA structure, genetic information and biological context."
-    />
-    <meta property="og:title" content="GenetiGram" />
-    <meta
-      property="og:description"
-      content="Explore DNA structure, genetic information, biological organisation and molecular context."
-    />
-    <meta property="og:image" content="./og.jpg" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <title>GenetiGram — DNA and genetic systems explorer</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =========================================
+       GENETIGRAM — PUBLIC APPLICATION IDENTITY
+  ========================================== -->
+
+  <title>GenetiGram — Interactive DNA & Genetics Explorer</title>
+
+  <meta
+    name="description"
+    content="Explore DNA structure, genes, chromosomes, molecular organisation and biological systems through interactive 3D models, molecular measurements and guided scientific learning. Free educational software."
+  />
+
+  <meta name="author" content="Te Wheke" />
+  <meta name="application-name" content="GenetiGram" />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark" />
+
+  <link
+    rel="canonical"
+    href="https://thewheke-genetigram.static.hf.space/"
+  />
+
+  <!-- =========================================
+       BROWSER THEME
+  ========================================== -->
+
+  <meta
+    name="theme-color"
+    content="#000206"
+    media="(prefers-color-scheme: dark)"
+  />
+  <meta
+    name="theme-color"
+    content="#000206"
+    media="(prefers-color-scheme: light)"
+  />
+
+  <!-- =========================================
+       OPEN GRAPH — FACEBOOK, MESSENGER, LINKEDIN,
+       WHATSAPP AND DISCORD
+  ========================================== -->
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GenetiGram" />
+  <meta
+    property="og:title"
+    content="GenetiGram — Explore DNA Beyond the Double Helix"
+  />
+  <meta
+    property="og:description"
+    content="Explore DNA, genes, chromosomes and biological organisation through interactive 3D scientific visualisation and guided educational exploration."
+  />
+  <meta
+    property="og:url"
+    content="https://thewheke-genetigram.static.hf.space/"
+  />
+  <meta
+    property="og:image"
+    content="https://thewheke-genetigram.static.hf.space/og.jpg"
+  />
+  <meta
+    property="og:image:secure_url"
+    content="https://thewheke-genetigram.static.hf.space/og.jpg"
+  />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta
+    property="og:image:alt"
+    content="GenetiGram interactive 3D educational exploration of DNA and genetic systems."
+  />
+  <meta property="og:locale" content="en_NZ" />
+
+  <!-- =========================================
+       TWITTER / X
+  ========================================== -->
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="GenetiGram — Explore DNA Beyond the Double Helix"
+  />
+  <meta
+    name="twitter:description"
+    content="Explore DNA, chromosomes, genes and biological organisation through interactive 3D scientific learning."
+  />
+  <meta
+    name="twitter:image"
+    content="https://thewheke-genetigram.static.hf.space/og.jpg"
+  />
+  <meta
+    name="twitter:image:alt"
+    content="GenetiGram interactive DNA and genetics explorer."
+  />
+
+  <!-- =========================================
+       SCHEMA.ORG — STRUCTURED SOFTWARE DATA
+  ========================================== -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GenetiGram",
+    "description": "An interactive, offline-first educational environment for exploring DNA structure, genetic information, molecular structures and biological organisation.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser; cross-platform",
+    "browserRequirements": "A modern browser supporting WebGL and JavaScript.",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://thewheke-genetigram.static.hf.space/",
+    "image": "https://thewheke-genetigram.static.hf.space/og.jpg",
+    "author": {
+      "@type": "Organization",
+      "name": "Te Wheke",
+      "url": "https://github.com/Te-Wheke"
+    },
+    "softwareVersion": "1.0.0"
+  }
+  </script>
+
+  <!-- =========================================
+       PWA — APPLICATION INSTALLATION
+  ========================================== -->
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GenetiGram" />
+  <meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent"
+  />
+
+  <!-- =========================================
+       FAVICON — BROWSER AND DEVICE SUPPORT
+  ========================================== -->
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="./favicon.svg"
+  />
+
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="32x32"
+    href="./favicon-32x32.png"
+  />
+
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="16x16"
+    href="./favicon-16x16.png"
+  />
+
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="./apple-touch-icon.png"
+  />
+
+  <!-- =========================================
+       APPLICATION STYLE
+  ========================================== -->
+
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+</head>

@@ -1,3 +1,16 @@
+---
+title: GenetiGram
+emoji: 🧬
+colorFrom: blue
+colorTo: purple
+sdk: static
+app_build_command: npm ci && npm run build
+app_file: dist/index.html
+pinned: false
+---
+
+
+
 # GenetiGram
 
 GenetiGram is an interactive educational application for exploring DNA as a molecule and as part of biological systems. It is built for local use, offline-capable static hosting, and free educational access.

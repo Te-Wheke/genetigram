@@ -6,6 +6,7 @@ colorTo: purple
 sdk: static
 app_file: index.html
 pinned: false
+thumbnail: ""https://huggingface.co/spaces/TheWheke/genetigram/tree/main/og.jpg"
 ---
 
 

@@ -79,10 +79,13 @@ jobs:
           # Copy the repository README and built application.
           cp README.md "$HF_DIR/README.md"
 
+          
           rsync -a --delete \
             --exclude='/README.md' \
             --exclude='/.gitattributes' \
+            --exclude='/.git/' \
             dist/ "$HF_DIR/"
+
 
           # All Git operations explicitly target the HF repository.
           git -C "$HF_DIR" config user.name "github-actions[bot]"

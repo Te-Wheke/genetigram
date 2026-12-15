@@ -1,0 +1,679 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: #000206;
+  --color-surface: #0c1214;
+  --color-surface-2: #141c1f;
+  --color-fg: #e7f2ef;
+  --color-muted: #8aa39c;
+  --color-faint: #5c736c;
+  --color-line: #243336;
+  --color-accent: #3de0c4;
+  --color-accent-fg: #04221c;
+  --color-caution: #e2b657;
+  --color-base-a: #e15a4a;
+  --color-base-t: #e2b657;
+  --color-base-g: #3dbea8;
+  --color-base-c: #7aa2e3;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.shell {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* ---------- Topbar ----------
+   Allows wrapping to a second row instead of overflowing or clipping
+   when the brand text, status pill and action buttons can't all fit
+   on one line. Text that must stay single-line truncates with an
+   ellipsis instead of being hard-cropped mid-word. */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.4rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.brand-mark {
+  flex: none;
+  width: 0.75rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+.brand > div {
+  min-width: 0;
+}
+.brand-name {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub,
+.status-pill {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.brand-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status-pill {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 18rem;
+  font-family: var(--font-mono);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* ---------- Workspace layout ----------
+   Single grid definition for the stage/inspector split. Previously this
+   selector (and several below it) were redefined twice in this file by
+   earlier patch passes, with the second definition silently overriding
+   parts of the first — that duplication, not a single bad value, was
+   the source of the inconsistent spacing. Consolidated here. */
+.workspace {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(15rem, 1fr) minmax(10rem, 36dvh);
+  overflow: hidden;
+}
+
+.stage-col {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.epistemic {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.stage-frame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 12rem;
+  background: var(--color-bg);
+  overflow: hidden;
+  isolation: isolate;
+}
+.stage-host,
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* Floating controls over the 3D stage. Each is pinned to its own corner
+   with a capped width so none of them can grow into another's space:
+   model controls top-left, camera/view tools bottom-left, guided-lesson
+   card top-right. The lesson card's top offset and bottom clearance are
+   sized to stay clear of the other two on narrow viewports, where both
+   can wrap onto a second row. */
+.stage-model-controls {
+  position: absolute;
+  z-index: 4;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--color-surface) 94%, transparent);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 24%);
+  backdrop-filter: blur(12px);
+}
+.stage-select {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 9rem;
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.stage-select span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stage-select select {
+  width: 100%;
+  min-height: 2.35rem;
+  padding: 0.35rem 2rem 0.35rem 0.55rem;
+  color: var(--color-fg);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  font: 500 0.82rem var(--font-sans);
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage-tools {
+  position: absolute;
+  z-index: 4;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: calc(100% - 1.5rem);
+}
+
+.guide {
+  position: absolute;
+  z-index: 5;
+  right: 0.75rem;
+  top: 4.8rem;
+  width: min(23rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 9.5rem);
+  overflow: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 32%);
+}
+.guide h2,
+.panel-body h2,
+.help h2 {
+  margin: 0.2rem 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.guide-head,
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.guide-head {
+  justify-content: space-between;
+}
+.guide-head p,
+.kicker {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Inspector panel ---------- */
+.panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+}
+.tabs {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--color-line);
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+  z-index: 1;
+}
+.tab,
+.chip,
+.btn,
+.base,
+.lesson-link {
+  font: inherit;
+  color: var(--color-fg);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+}
+.tab,
+.chip,
+.btn {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  white-space: nowrap;
+}
+.tab.is-on,
+.chip.is-on,
+.btn.is-on {
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+  border-color: var(--color-accent);
+}
+.tab:not(.is-on),
+.chip:not(.is-on),
+.btn-ghost,
+.btn-tool,
+.btn {
+  border-color: var(--color-line);
+  background: var(--color-surface-2);
+}
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+  border-color: var(--color-accent);
+}
+.btn-ghost,
+.btn-tool {
+  background: color-mix(in oklab, var(--color-bg) 72%, transparent);
+}
+.btn-tool {
+  backdrop-filter: none;
+}
+.btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn:disabled {
+  opacity: 0.45;
+}
+.panel-body {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+}
+.panel-body p,
+.guide p,
+.help p,
+.help li {
+  color: var(--color-fg);
+  font-size: 0.9375rem;
+}
+.summary,
+.panel-body .dim,
+.brand-sub {
+  color: var(--color-muted);
+}
+.mono,
+.measures dd,
+.log,
+.strand-read {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+.strand-read {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+details {
+  border-top: 1px solid var(--color-line);
+  padding: 0.35rem 0;
+}
+summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  cursor: pointer;
+}
+.limits,
+.log {
+  padding-left: 1.1rem;
+  color: var(--color-muted);
+}
+.callout {
+  border-left: 2px solid var(--color-accent);
+  padding-left: 0.75rem;
+  color: var(--color-fg);
+}
+.measures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0.5rem 0 1rem;
+}
+.measures div {
+  border-top: 1px solid var(--color-line);
+  padding-top: 0.35rem;
+}
+.measures dt {
+  color: var(--color-faint);
+  font-size: 0.75rem;
+}
+.measures dd {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.slider {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.slider input {
+  width: 100%;
+  accent-color: var(--color-accent);
+}
+.lesson-list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.lesson-link {
+  text-align: left;
+  padding: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  display: grid;
+  gap: 0.2rem;
+  white-space: normal;
+}
+.lesson-link small {
+  color: var(--color-muted);
+}
+.check {
+  border: 0;
+  padding: 0;
+  margin: 0.5rem 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.check legend {
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+.check .btn {
+  white-space: normal;
+  text-align: left;
+  height: auto;
+}
+.btn-choice.is-right {
+  border-color: var(--color-accent);
+}
+.btn-choice.is-wrong {
+  border-color: var(--color-base-a);
+}
+.explain {
+  color: var(--color-muted);
+}
+
+/* chips in Environment/Processes panels can carry long labels
+   ("Historical 30-nm drawing", "Homologous recombination") —
+   let those wrap onto a second line rather than inheriting the
+   single-line .chip/.btn default and clipping. */
+.row-wrap .chip {
+  white-space: normal;
+  text-align: left;
+  height: auto;
+}
+
+.dock {
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
+  padding: 0.5rem 0.75rem 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.scales,
+.seq-row {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  align-items: center;
+}
+.base {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+}
+.base.is-on {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+.seq-end {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.editbar {
+  padding-top: 0.35rem;
+}
+
+.scale-readout {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+}
+
+.gene-map {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-line);
+}
+.gene-map-track {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  min-height: 2.4rem;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+}
+.gene-feature {
+  display: grid;
+  place-items: center;
+  min-width: 3.4rem;
+  padding: 0.25rem 0.35rem;
+  text-align: center;
+  font: 0.68rem var(--font-mono);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  overflow-wrap: break-word;
+}
+.gene-reg { background: #182a35; }
+.gene-prom { background: #2b3a33; }
+.gene-utr { background: #26333c; }
+.gene-exon { background: #16483f; border-color: #3de0c4; }
+.gene-intron { background: #3a3024; border-style: dashed; }
+
+.help {
+  background: var(--color-surface);
+  color: var(--color-fg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  max-width: 32rem;
+}
+.help::backdrop {
+  background: color-mix(in oklab, var(--color-bg) 72%, transparent);
+}
+.fallback {
+  position: absolute;
+  inset: 0;
+  padding: 1.5rem;
+  color: var(--color-muted);
+}
+.fallback-svg {
+  width: min(100%, 24rem);
+  color: var(--color-accent);
+}
+.fallback-kicker {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.log .no {
+  color: var(--color-base-a);
+}
+.log .ok {
+  color: var(--color-fg);
+}
+h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+@media (min-width: 960px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 23rem);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .panel {
+    width: auto;
+    flex: none;
+    border-top: 0;
+    border-left: 1px solid var(--color-line);
+  }
+  .topbar {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (max-width: 959px) {
+  .panel {
+    border-top: 1px solid var(--color-line);
+    border-left: 0;
+  }
+
+  .stage-select {
+    min-width: min(8rem, 38vw);
+  }
+
+  .stage-model-controls {
+    gap: 0.35rem;
+    padding: 0.4rem;
+  }
+
+  .stage-tools .btn {
+    min-height: 2.4rem;
+    padding-inline: 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .status-pill {
+    max-width: 60vw;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Below this width there isn't room for brand + pill + five action
+     buttons on one line even with truncation, so the action buttons
+     move to their own full-width row instead of overflowing. */
+  .top-actions {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide,
+  .panel,
+  .tab,
+  .btn,
+  .chip {
+    transition: none;
+  }
+}

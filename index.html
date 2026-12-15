@@ -1,180 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- GenetiGram identity -->
+    <title>GenetiGram — Interactive DNA & Genetics Explorer</title>
 
-  <!-- =========================================
-       GENETIGRAM — PUBLIC APPLICATION IDENTITY
-  ========================================== -->
+    <meta
+      name="description"
+      content="Explore DNA structure, genes, chromosomes, molecular organisation and biological systems through interactive 3D models, molecular measurements and guided scientific learning. Free educational software."
+    />
 
-  <title>GenetiGram — Interactive DNA & Genetics Explorer</title>
+    <meta name="author" content="Te Wheke" />
+    <meta name="application-name" content="GenetiGram" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark" />
 
-  <meta
-    name="description"
-    content="Explore DNA structure, genes, chromosomes, molecular organisation and biological systems through interactive 3D models, molecular measurements and guided scientific learning. Free educational software."
-  />
+    <link
+      rel="canonical"
+      href="https://thewheke-genetigram.static.hf.space/"
+    />
 
-  <meta name="author" content="Te Wheke" />
-  <meta name="application-name" content="GenetiGram" />
-  <meta name="robots" content="index, follow" />
-  <meta name="color-scheme" content="dark" />
+    <!-- Browser theme -->
+    <meta
+      name="theme-color"
+      content="#000206"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#000206"
+      media="(prefers-color-scheme: light)"
+    />
 
-  <link
-    rel="canonical"
-    href="https://thewheke-genetigram.static.hf.space/"
-  />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GenetiGram" />
+    <meta
+      property="og:title"
+      content="GenetiGram — Explore DNA Beyond the Double Helix"
+    />
+    <meta
+      property="og:description"
+      content="Explore DNA, genes, chromosomes and biological organisation through interactive 3D scientific visualisation and guided educational exploration."
+    />
+    <meta
+      property="og:url"
+      content="https://thewheke-genetigram.static.hf.space/"
+    />
+    <meta
+      property="og:image"
+      content="https://thewheke-genetigram.static.hf.space/og.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="GenetiGram interactive 3D educational exploration of DNA and genetic systems."
+    />
+    <meta property="og:locale" content="en_NZ" />
 
-  <!-- =========================================
-       BROWSER THEME
-  ========================================== -->
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="GenetiGram — Explore DNA Beyond the Double Helix"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore DNA, chromosomes, genes and biological organisation through interactive 3D scientific learning."
+    />
+    <meta
+      name="twitter:image"
+      content="https://thewheke-genetigram.static.hf.space/og.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="GenetiGram interactive DNA and genetics explorer."
+    />
 
-  <meta
-    name="theme-color"
-    content="#000206"
-    media="(prefers-color-scheme: dark)"
-  />
-  <meta
-    name="theme-color"
-    content="#000206"
-    media="(prefers-color-scheme: light)"
-  />
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "GenetiGram",
+        "description": "An interactive educational environment for exploring DNA structure, genetic information, molecular structures and biological organisation.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser; cross-platform",
+        "browserRequirements": "A modern browser supporting WebGL and JavaScript.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://thewheke-genetigram.static.hf.space/",
+        "image": "https://thewheke-genetigram.static.hf.space/og.jpg",
+        "author": {
+          "@type": "Organization",
+          "name": "Te Wheke",
+          "url": "https://github.com/Te-Wheke"
+        },
+        "softwareVersion": "1.0.0"
+      }
+    </script>
 
-  <!-- =========================================
-       OPEN GRAPH — FACEBOOK, MESSENGER, LINKEDIN,
-       WHATSAPP AND DISCORD
-  ========================================== -->
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.webmanifest" />
 
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="GenetiGram" />
-  <meta
-    property="og:title"
-    content="GenetiGram — Explore DNA Beyond the Double Helix"
-  />
-  <meta
-    property="og:description"
-    content="Explore DNA, genes, chromosomes and biological organisation through interactive 3D scientific visualisation and guided educational exploration."
-  />
-  <meta
-    property="og:url"
-    content="https://thewheke-genetigram.static.hf.space/"
-  />
-  <meta
-    property="og:image"
-    content="https://thewheke-genetigram.static.hf.space/og.jpg"
-  />
-  <meta
-    property="og:image:secure_url"
-    content="https://thewheke-genetigram.static.hf.space/og.jpg"
-  />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta
-    property="og:image:alt"
-    content="GenetiGram interactive 3D educational exploration of DNA and genetic systems."
-  />
-  <meta property="og:locale" content="en_NZ" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="GenetiGram" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
 
-  <!-- =========================================
-       TWITTER / X
-  ========================================== -->
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./favicon.svg"
+    />
 
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta
-    name="twitter:title"
-    content="GenetiGram — Explore DNA Beyond the Double Helix"
-  />
-  <meta
-    name="twitter:description"
-    content="Explore DNA, chromosomes, genes and biological organisation through interactive 3D scientific learning."
-  />
-  <meta
-    name="twitter:image"
-    content="https://thewheke-genetigram.static.hf.space/og.jpg"
-  />
-  <meta
-    name="twitter:image:alt"
-    content="GenetiGram interactive DNA and genetics explorer."
-  />
+    <link
+      rel="apple-touch-icon"
+      href="./apple-touch-icon.png"
+    />
 
-  <!-- =========================================
-       SCHEMA.ORG — STRUCTURED SOFTWARE DATA
-  ========================================== -->
+    <meta
+      name="referrer"
+      content="strict-origin-when-cross-origin"
+    />
+  </head>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "GenetiGram",
-    "description": "An interactive, offline-first educational environment for exploring DNA structure, genetic information, molecular structures and biological organisation.",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Web browser; cross-platform",
-    "browserRequirements": "A modern browser supporting WebGL and JavaScript.",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "url": "https://thewheke-genetigram.static.hf.space/",
-    "image": "https://thewheke-genetigram.static.hf.space/og.jpg",
-    "author": {
-      "@type": "Organization",
-      "name": "Te Wheke",
-      "url": "https://github.com/Te-Wheke"
-    },
-    "softwareVersion": "1.0.0"
-  }
-  </script>
+  <body>
+    <!-- React application mounting point -->
+    <div id="root"></div>
 
-  <!-- =========================================
-       PWA — APPLICATION INSTALLATION
-  ========================================== -->
-
-  <link rel="manifest" href="./manifest.webmanifest" />
-
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="GenetiGram" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent"
-  />
-
-  <!-- =========================================
-       FAVICON — BROWSER AND DEVICE SUPPORT
-  ========================================== -->
-
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="./favicon.svg"
-  />
-
-  <link
-    rel="icon"
-    type="image/png"
-    sizes="32x32"
-    href="./favicon-32x32.png"
-  />
-
-  <link
-    rel="icon"
-    type="image/png"
-    sizes="16x16"
-    href="./favicon-16x16.png"
-  />
-
-  <link
-    rel="apple-touch-icon"
-    sizes="180x180"
-    href="./apple-touch-icon.png"
-  />
-
-  <!-- =========================================
-       APPLICATION STYLE
-  ========================================== -->
-
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-
-</head>
+    <!-- CRITICAL: Vite React/TypeScript application entry point -->
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
